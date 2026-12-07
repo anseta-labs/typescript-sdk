@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Anseta Developer API
- * API for creating unsigned staking transactions across multiple blockchain networks
+ * Unified API for blockchain staking operations across multiple networks.
  *
  * The version of the OpenAPI document: 2.0.0
  * 
@@ -24,7 +24,6 @@ export const DiscoveryNetwork = {
     Monad: 'monad',
     Mantra: 'mantra',
     Kaia: 'kaia',
-    Cardano: 'cardano',
     Sonic: 'sonic',
     Near: 'near',
     Aptos: 'aptos',
@@ -36,7 +35,6 @@ export const DiscoveryNetwork = {
     MonadTestnet: 'monad-testnet',
     HederaTestnet: 'hedera-testnet',
     KaiaKairosTestnet: 'kaia-kairos-testnet',
-    CardanoTestnet: 'cardano-testnet',
     EthereumHoodiTestnet: 'ethereum-hoodi-testnet'
 } as const;
 export type DiscoveryNetwork = typeof DiscoveryNetwork[keyof typeof DiscoveryNetwork];

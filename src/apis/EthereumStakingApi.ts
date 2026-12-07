@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Anseta Developer API
- * API for creating unsigned staking transactions across multiple blockchain networks
+ * Unified API for blockchain staking operations across multiple networks.
  *
  * The version of the OpenAPI document: 2.0.0
  * 
@@ -237,7 +237,7 @@ export interface EthereumStakingApiInterface {
      * Daily reward history for a single Ethereum validator, sourced from the staking data indexer (BFF). Pubkey must be owned by the caller. Supports startDate/endDate (YYYY-MM-DD) and limit filters.
      * @summary Rewards Daily History
      * @param {string} pubkey 48-byte BLS validator public key
-     * @param {EthereumNetwork} network Target Ethereum network
+     * @param {EthereumNetwork} network Target Ethereum network. Mainnet is rejected outside production.
      * @param {string} [startDate] Inclusive start date (YYYY-MM-DD)
      * @param {string} [endDate] Inclusive end date (YYYY-MM-DD)
      * @param {string} [limit] Maximum number of items to return. Must be a positive integer.
@@ -256,7 +256,7 @@ export interface EthereumStakingApiInterface {
     /**
      * Current size of the beacon chain entry (deposit) and exit queues, with estimated wait times. The snapshot is refreshed about every minute; `updatedAt` says when it was taken.  `entry.waitSeconds` estimates how long a deposit made now takes to activate a new validator. `exit.waitSeconds` estimates how long an exit requested now takes to be processed; funds reach the withdrawal address after the withdrawal sweep that follows.
      * @summary Get Queue
-     * @param {EthereumNetwork} network Target Ethereum network
+     * @param {EthereumNetwork} network Target Ethereum network. Mainnet is rejected outside production.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof EthereumStakingApiInterface
@@ -273,7 +273,7 @@ export interface EthereumStakingApiInterface {
      * Delegation/deposit event history for a single Ethereum validator, sourced from the staking data indexer (BFF). Pubkey must be owned by the caller. Supports eventType and limit filters.
      * @summary Staking Transaction History
      * @param {string} pubkey 48-byte BLS validator public key
-     * @param {EthereumNetwork} network Target Ethereum network
+     * @param {EthereumNetwork} network Target Ethereum network. Mainnet is rejected outside production.
      * @param {string} [eventType] Filter by indexer event type
      * @param {string} [limit] Maximum number of items to return. Must be a positive integer.
      * @param {*} [options] Override http request option.
@@ -291,7 +291,7 @@ export interface EthereumStakingApiInterface {
     /**
      * Lists all Ethereum validators for the authenticated account. Returns the full set when called without filters. Supply any combination of the filters below to narrow the results.  Each validator exposes three separate status fields:  - **`state`**: the high-level lifecycle stage, derived from the beacon state, the indexer status, and recent on-chain exit requests. Progresses through `pending`, `queued`, `activating`, `active`, `exit_pending`, `exiting`, `withdrawn`. - **`consensusLayerState`**: the raw beacon-node state (consensus-spec values such as `active_ongoing`, `active_exiting`, `exited_slashed`, `withdrawal_done`), or `unknown` before the beacon chain has ingested the validator. - **`indexerState`**: the raw staking-data indexer status (`planned`, `active`, `deactivated`), plus `pending` before the deposit is observed on chain and `unknown` when the indexer holds no matching record.  Filters (all optional and combinable): `state`, `consensusLayerState`, `indexerState`, `validatorName` (exact match on the validator label), and `validatorPublicKey` (exact match on the BLS public key).
      * @summary Get Validators
-     * @param {EthereumNetwork} network Target Ethereum network
+     * @param {EthereumNetwork} network Target Ethereum network. Mainnet is rejected outside production.
      * @param {'pending' | 'queued' | 'activating' | 'active' | 'exit_pending' | 'exiting' | 'withdrawn'} [state] Filter by state
      * @param {'pending_initialized' | 'pending_queued' | 'active_ongoing' | 'active_exiting' | 'active_slashed' | 'exited_unslashed' | 'exited_slashed' | 'withdrawal_possible' | 'withdrawal_done' | 'unknown'} [consensusLayerState] Filter by beacon (consensus layer) state
      * @param {'planned' | 'active' | 'deactivated' | 'pending' | 'unknown'} [indexerState] Filter by indexer status

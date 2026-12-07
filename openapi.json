@@ -3,7 +3,7 @@
   "info": {
     "version": "2.0.0",
     "title": "Anseta Developer API",
-    "description": "API for creating unsigned staking transactions across multiple blockchain networks"
+    "description": "Unified API for blockchain staking operations across multiple networks."
   },
   "servers": [
     {
@@ -60,7 +60,7 @@
           "ethereum",
           "ethereum-hoodi-testnet"
         ],
-        "description": "Target Ethereum network",
+        "description": "Target Ethereum network. Mainnet is rejected outside production.",
         "example": "ethereum"
       },
       "EthereumValidatorExitRequest": {
@@ -562,7 +562,6 @@
           "monad",
           "mantra",
           "kaia",
-          "cardano",
           "sonic",
           "near",
           "aptos",
@@ -573,8 +572,7 @@
           "mantra-testnet",
           "monad-testnet",
           "hedera-testnet",
-          "kaia-kairos-testnet",
-          "cardano-testnet"
+          "kaia-kairos-testnet"
         ],
         "example": "mantra",
         "description": "The blockchain network"
@@ -588,7 +586,6 @@
           "MON",
           "MANTRA",
           "KAIA",
-          "ADA",
           "S",
           "NEAR",
           "APT",
@@ -849,15 +846,15 @@
           "amount": {
             "type": "string",
             "pattern": "^\\d+$",
-            "description": "Amount to stake in the token's base denomination. Required for all networks except Cardano."
+            "description": "Amount to stake in the token's base denomination."
           },
           "staker": {
             "type": "string",
-            "description": "Staker address or public key.\n\n| Network Type | Format | Example |\n|--------------|--------|---------|\n| **Cosmos networks (Mantra/Injective/...)** | Bech32 address | mantra1234567890abcdefghijklmnopqrstuvwxyz123456 |\n| **Solana** | Base58 encoded public key | updtkJ8HAhh3rSkBCd3p9Z1Q74yJW4rMhSbScRskDPM |\n| **Cardano** | Bech32 address | addr1qx2kd4xkl38xkj2vh45jhk2l1kj3h4k5l6m7n8o9p0q1r2s3t4u5v6w7x8y9z0a1b2c3d4e5f6g7h8i9j0k1l2m3n4 |\n| **EVM Networks (Polygon/Kaia/Somnia/...)** | 0x-prefixed hex address | 0x1234567890abcdef1234567890abcdef12345678 |\n"
+            "description": "Staker address or public key.\n\n| Network Type | Format | Example |\n|--------------|--------|---------|\n| **Cosmos networks (Mantra/Injective/...)** | Bech32 address | mantra1234567890abcdefghijklmnopqrstuvwxyz123456 |\n| **Solana** | Base58 encoded public key | updtkJ8HAhh3rSkBCd3p9Z1Q74yJW4rMhSbScRskDPM |\n| **EVM Networks (Polygon/Kaia/Somnia/...)** | 0x-prefixed hex address | 0x1234567890abcdef1234567890abcdef12345678 |\n"
           },
           "validator": {
             "type": "string",
-            "description": "Validator address/pubkey/identifier. **REQUIRED** for: Cosmos networks, Solana, Cardano, Polygon, Kaia, Somnia.\n\n| Network Type | Format | Example |\n|--------------|--------|---------|\n| **Cosmos networks (Mantra/Injective/...)** | Bech32 validator operator address | mantravaloper1234567890abcdefghijklmnopqrstuvwxyz123456 |\n| **Solana** | Base58 encoded vote account address | he1iusunGwqrNtafDtLdhsUQDFvo13z9sUa36PauBtk |\n| **Cardano** | Pool ID bech32 address | pool1pu5jlj4q9w9jlxeu370a3c9myx47md5j5... |\n| **Polygon** | 0x-prefixed validator contract address | 0x26D1Ec50b4e62C1D1a40d16e7caD677311A5F2C5 |\n| **Kaia** | 0x-prefixed validator address | 0xabcdef1234567890abcdef1234567890abcdef12 |\n| **Somnia** | 0x-prefixed validator address | 0x742d35Cc6634C0532925a3b844Bc9e7595f0bEb8"
+            "description": "Validator address/pubkey/identifier. **REQUIRED** for: Cosmos networks, Solana, Polygon, Kaia, Somnia.\n\n| Network Type | Format | Example |\n|--------------|--------|---------|\n| **Cosmos networks (Mantra/Injective/...)** | Bech32 validator operator address | mantravaloper1234567890abcdefghijklmnopqrstuvwxyz123456 |\n| **Solana** | Base58 encoded vote account address | he1iusunGwqrNtafDtLdhsUQDFvo13z9sUa36PauBtk |\n| **Polygon** | 0x-prefixed validator contract address | 0x26D1Ec50b4e62C1D1a40d16e7caD677311A5F2C5 |\n| **Kaia** | 0x-prefixed validator address | 0xabcdef1234567890abcdef1234567890abcdef12 |\n| **Somnia** | 0x-prefixed validator address | 0x742d35Cc6634C0532925a3b844Bc9e7595f0bEb8"
           },
           "params": {
             "type": "object",
@@ -1266,7 +1263,6 @@
           "monad",
           "mantra",
           "kaia",
-          "cardano",
           "sonic",
           "near",
           "aptos",
@@ -1278,7 +1274,6 @@
           "monad-testnet",
           "hedera-testnet",
           "kaia-kairos-testnet",
-          "cardano-testnet",
           "ethereum-hoodi-testnet"
         ],
         "example": "ethereum",
@@ -1293,7 +1288,6 @@
           "MON",
           "MANTRA",
           "KAIA",
-          "ADA",
           "S",
           "NEAR",
           "APT",
@@ -2472,7 +2466,7 @@
       "get": {
         "operationId": "getStakingPositions",
         "summary": "Get staking positions",
-        "description": "\nReturns the current staking positions for an address across supported networks.\n\n## Tokens and Networks\n\n| Token | Network |\n|-------|---------|\n| **POL** | ethereum |\n| **SOL** | solana, solana-testnet |\n| **KAIA** | kaia |\n| **S** | sonic, sonic-testnet |\n| **MANTRA** | mantra, mantra-testnet |\n| **ADA** | cardano, cardano-testnet |\n| **APT** | aptos, aptos-testnet |\n| **NEAR** | near, near-testnet |\n",
+        "description": "\nReturns the current staking positions for an address across supported networks.\n\n## Tokens and Networks\n\n| Token | Network |\n|-------|---------|\n| **POL** | ethereum |\n| **SOL** | solana, solana-testnet |\n| **KAIA** | kaia |\n| **S** | sonic, sonic-testnet |\n| **MANTRA** | mantra, mantra-testnet |\n| **APT** | aptos, aptos-testnet |\n| **NEAR** | near, near-testnet |\n",
         "tags": [
           "Simple Staking"
         ],
@@ -2569,7 +2563,7 @@
       "post": {
         "operationId": "createStake",
         "summary": "Create staking transactions",
-        "description": "\nCreates unsigned transactions for staking or delegation operations across supported blockchain networks.\n\nAddress format, token denomination and some other parameters vary by network. Examples for each network are provided in the examples on the right panel.\n\n## Available staking combinations \n\n| Token | Network |\n|-------|---------|\n| **POL** | ethereum, ethereum-sepolia-testnet |\n| **SOL** | solana, solana-testnet |\n| **ADA** | cardano, cardano-testnet |\n| **APT** | aptos, aptos-testnet |\n| **NEAR** | near, near-testnet |\n| **MON** | monad, monad-testnet |\n| **S** | sonic, sonic-testnet |\n| **KAIA** | kaia |\n| **MANTRA** | mantra, mantra-testnet |\n| **SOMI** | somnia |\n\n**Notes:**\n- **Amount**: Amount is not required for Cardano. All balance is staked by protocol design.\n",
+        "description": "\nCreates unsigned transactions for staking or delegation operations across supported blockchain networks.\n\nAddress format, token denomination and some other parameters vary by network. Examples for each network are provided in the examples on the right panel.\n\n## Available staking combinations \n\n| Token | Network |\n|-------|---------|\n| **POL** | ethereum, ethereum-sepolia-testnet |\n| **SOL** | solana, solana-testnet |\n| **APT** | aptos, aptos-testnet |\n| **NEAR** | near, near-testnet |\n| **MON** | monad, monad-testnet |\n| **S** | sonic, sonic-testnet |\n| **KAIA** | kaia |\n| **MANTRA** | mantra, mantra-testnet |\n| **SOMI** | somnia |\n",
         "tags": [
           "Simple Staking"
         ],
@@ -2601,16 +2595,6 @@
                     "amount": "1000000000",
                     "staker": "updtkJ8HAhh3rSkBCd3p9Z1Q74yJW4rMhSbScRskDPM",
                     "validator": "he1iusunGwqrNtafDtLdhsUQDFvo13z9sUa36PauBtk"
-                  }
-                },
-                "cardanoDelegate": {
-                  "summary": "Cardano ADA Delegation",
-                  "description": "Delegate ADA tokens on Cardano network",
-                  "value": {
-                    "network": "cardano",
-                    "token": "ADA",
-                    "validator": "pool12z39rkzfylvn9wfe8j6x9ucq6g2l4mw4azj70y0gd8ejczznyj3",
-                    "staker": "addr1q92zj642ynx6l7j5q7j69hplcjtpxrzsqgnerlz09qhqwjd8ywfa4g9z85vtxyzmfxvefmrd43qwdhq2e9r5h6eqn7fs2dmws7"
                   }
                 },
                 "mantraDelegate": {
@@ -2915,25 +2899,6 @@
                             },
                             "encodedTx": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAcIDYgQeUMoYAir3XiVII4TPfbKfGDhteent6FyTPfaGNgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAppFR2mjN2ZGBp/27LD21Jzy6r85A0mkCgxCOO2YRVRBqHYF5E3VCqYNDe9/ip6slV/U1yKeHIraKSdwAAAAAAGodgXpQIFC2gHkebObbiOHltxUPYfxnkKTrTRAAAAAAan1RcYx3TJKFZjmGkdXraLXrijm0ttXHNVWyEAAAAABqfVFxksXFEhjMlMPUrxf1ja7gibof1E49vZigAAAAAGp9UXGTWE0P7tm7NDHRMga+VEKBtXuFZsxTdf9AAAALK+/ooCWkqUl+/leS0Kf0agyIOb8X6zAfd4tlpCl+GbAwECAAA0AAAAAADKmjsAAAAAyAAAAAAAAAAGodgXkTdUKpg0N73+KnqyVX9TXIp4citopJ3AAAAAAAMCAAZ0AAAAAA2IEHlDKGAIq914lSCOEz32ynxg4bXnp7ehckz32hjYDYgQeUMoYAir3XiVII4TPfbKfGDhteent6FyTPfaGNgAAAAAAAAAAAAAAAAAAAAADYgQeUMoYAir3XiVII4TPfbKfGDhteent6FyTPfaGNgDBgACBQcEAAQCAAAA",
                             "description": "Delegate 1000000000 lamports to he1iusunGwqrNtafDtLdhsUQDFvo13z9sUa36PauBtk on Solana"
-                          }
-                        ]
-                      }
-                    }
-                  },
-                  "cardanoSuccess": {
-                    "summary": "Cardano ADA delegation response",
-                    "description": "Example successful response for Cardano delegation",
-                    "value": {
-                      "success": true,
-                      "data": {
-                        "transactions": [
-                          {
-                            "type": "delegate",
-                            "encodingFormat": "hex",
-                            "transactionType": "cardano",
-                            "tx": null,
-                            "encodedTx": "84a400818258206c835fb2037c5a69c5d4d57fdc2e81f5e71fde4953e51fd49099fd68e9ab35f000018182583901c508cf3dcdc162e2b946ad02ce9a6c99cc6c892b70436344b6d9c8cc9614f6b5ec65766949b531154f33494aa80d971dff8f834d58e398d71a01785efb021a0002a1fd048183028200581c9614f6b5ec65766949b531154f33494aa80d971dff8f834d58e398d7581c3973fc5be925fb8177b09348319b77ee72146bac9950692f3e3cd732a0f5f6",
-                            "description": "Delegate Cardano tokens"
                           }
                         ]
                       }
@@ -3921,7 +3886,7 @@
       "post": {
         "operationId": "createUnstake",
         "summary": "Create stake unstaking transactions",
-        "description": "\nCreates unsigned transactions for the staking unstaking operations across supported blockchain networks.\n\nAddress format, token denomination and some other parameters vary by network. Examples for each network are provided in the examples on the right panel.\n\n## Available Networks and Tokens\n\n| Token | Network |\n|-------|---------|\n| **POL** | ethereum, ethereum-sepolia-testnet |\n| **SOL** | solana, solana-testnet |\n| **KAIA** | kaia |\n| **S** | sonic, sonic-testnet |\n| **MANTRA** | mantra, mantra-testnet |\n| **ADA** | cardano, cardano-testnet |\n| **SOMI** | somnia |\n| **APT** | aptos, aptos-testnet |\n| **NEAR** | near, near-testnet |\n| **MON** | monad, monad-testnet |\n",
+        "description": "\nCreates unsigned transactions for the staking unstaking operations across supported blockchain networks.\n\nAddress format, token denomination and some other parameters vary by network. Examples for each network are provided in the examples on the right panel.\n\n## Available Networks and Tokens\n\n| Token | Network |\n|-------|---------|\n| **POL** | ethereum, ethereum-sepolia-testnet |\n| **SOL** | solana, solana-testnet |\n| **KAIA** | kaia |\n| **S** | sonic, sonic-testnet |\n| **MANTRA** | mantra, mantra-testnet |\n| **SOMI** | somnia |\n| **APT** | aptos, aptos-testnet |\n| **NEAR** | near, near-testnet |\n| **MON** | monad, monad-testnet |\n",
         "tags": [
           "Simple Staking"
         ],
@@ -4201,15 +4166,6 @@
                     "validator": "0x632d0bddcea18b89df816d89bbf8c00bab86d7b7",
                     "staker": "0x1234567890abcdef1234567890abcdef12345678"
                   }
-                },
-                "cardanoUndelegate": {
-                  "summary": "Cardano ADA Withdrawal",
-                  "description": "Withdraw (withdraw rewards if any, then deregister stake key)",
-                  "value": {
-                    "network": "cardano",
-                    "token": "ADA",
-                    "staker": "addr1q92zj642ynx6l7j5q7j69hplcjtpxrzsqgnerlz09qhqwjd8ywfa4g9z85vtxyzmfxvefmrd43qwdhq2e9r5h6eqn7fs2dmws7"
-                  }
                 }
               }
             }
@@ -4355,25 +4311,6 @@
                             },
                             "encodedTx": "0x02e783aa36a7808080830f424094bed789c6008f788a28fc222c83082d67033daf7f808465677c8ec0",
                             "description": "Claim unstaked tokens from validator"
-                          }
-                        ]
-                      }
-                    }
-                  },
-                  "cardanoSuccess": {
-                    "summary": "Cardano ADA withdrawal response",
-                    "description": "Example successful response for Cardano withdrawal",
-                    "value": {
-                      "success": true,
-                      "data": {
-                        "transactions": [
-                          {
-                            "type": "undelegate",
-                            "transactionType": "cardano",
-                            "encodingFormat": "hex",
-                            "tx": null,
-                            "encodedTx": "84a50081825820356f564c87e2f6c4dc2a163ee788c93f6c88a15d13028515637835831e0c84380001818258390154296aaa24cdaffa5407a5a2dc3fc496130c50022791fc4f282e0749a72393daa0a23d18b3105b499994ec6dac40e6dc0ac9474beb209f931a012b6530021a0002a35d048182018200581ca72393daa0a23d18b3105b499994ec6dac40e6dc0ac9474beb209f9305a1581de1a72393daa0a23d18b3105b499994ec6dac40e6dc0ac9474beb209f931a0058c8c7a0f5f6",
-                            "description": "Undelegate (withdraw rewards if any, then deregister stake key)"
                           }
                         ]
                       }
@@ -5511,7 +5448,7 @@
                       },
                       "servers": [
                         {
-                          "url": "http://localhost:8081",
+                          "url": "http://localhost:2011",
                           "description": "Development server"
                         },
                         {
@@ -5560,7 +5497,7 @@
               "$ref": "#/components/schemas/EthereumNetwork"
             },
             "required": true,
-            "description": "Target Ethereum network",
+            "description": "Target Ethereum network. Mainnet is rejected outside production.",
             "name": "network",
             "in": "query"
           },
@@ -5700,7 +5637,7 @@
               "$ref": "#/components/schemas/EthereumNetwork"
             },
             "required": true,
-            "description": "Target Ethereum network",
+            "description": "Target Ethereum network. Mainnet is rejected outside production.",
             "name": "network",
             "in": "query"
           }
@@ -6180,7 +6117,7 @@
               "$ref": "#/components/schemas/EthereumNetwork"
             },
             "required": true,
-            "description": "Target Ethereum network",
+            "description": "Target Ethereum network. Mainnet is rejected outside production.",
             "name": "network",
             "in": "query"
           },
@@ -6303,7 +6240,7 @@
               "$ref": "#/components/schemas/EthereumNetwork"
             },
             "required": true,
-            "description": "Target Ethereum network",
+            "description": "Target Ethereum network. Mainnet is rejected outside production.",
             "name": "network",
             "in": "query"
           },
