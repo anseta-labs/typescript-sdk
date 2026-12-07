@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Anseta Developer API
- * API for creating unsigned staking transactions across multiple blockchain networks
+ * Unified API for blockchain staking operations across multiple networks.
  *
  * The version of the OpenAPI document: 2.0.0
  * 
@@ -14,7 +14,7 @@
 
 
 /**
- * Target Ethereum network
+ * Target Ethereum network. Mainnet is rejected outside production.
  * @export
  */
 export const EthereumNetwork = {

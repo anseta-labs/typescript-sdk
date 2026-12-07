@@ -27,6 +27,12 @@ version of the Anseta API.
 - StakingNetwork.zenrock-testnet
 - StakingToken.NILL
 - StakingToken.ROCK
+- StakingNetwork.cardano
+- StakingNetwork.cardano-testnet
+- StakingToken.ADA
+- DiscoveryNetwork.cardano
+- DiscoveryNetwork.cardano-testnet
+- DiscoveryToken.ADA
 
 ## 0.2.0 - 2026-08-31
 
